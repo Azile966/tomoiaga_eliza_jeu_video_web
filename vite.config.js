@@ -2,14 +2,16 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
 export default defineConfig({
+
+  // Chemin nécessaire pour GitHub Pages
+  base: '/tomoiaga_eliza_jeu_video_web/',
+
   plugins: [
     tailwindcss(),
   ],
 
   devtools: {
-    base: '/tomoiaga_eliza_jeu_video_web/',
     apply: 'build',
   },
 
@@ -21,5 +23,6 @@ export default defineConfig({
         contact: 'contact.html',
       },
     },
-  }
+  },
+
 })
