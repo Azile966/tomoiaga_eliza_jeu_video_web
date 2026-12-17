@@ -1,13 +1,210 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>tomoiaga_eliza_jeu_video_web</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<html lang="fr">
+
+<head>
+  <!-- Définit l'encodage pour afficher correctement les accents -->
+  <meta charset="UTF-8" />
+
+  <!-- Adapte la largeur du site à la taille de l'écran -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Importe le fichier JavaScript principal et le CSS -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- Définit le titre affiché dans l'onglet du navigateur -->
+  <title>Black Hollow: Echoes - Accueil</title>
+</head>
+
+<body>
+  <!-- EN-TÊTE : contient la barre de navigation du site -->
+  <header>
+    <!-- Barre de navigation DaisyUI -->
+    <div class="navbar bg-base-100 shadow-sm px-4">
+      <!-- Partie gauche : logo du jeu -->
+      <div class="navbar-start">
+        <a href="index.html" class="btn btn-ghost">
+          <img src="./src/assets/images/logo.png" alt="Black Hollow: Echoes" class="h-40 w-auto" />
+        </a>
+      </div>
+
+      <!-- Menu central pour les grands écrans -->
+      <div class="navbar-center hidden md:flex">
+        <ul class="menu menu-horizontal px-1">
+          <li>
+            <a href="index.html" class="active" aria-current="page">
+              Accueil
+            </a>
+          </li>
+          <li><a href="jeu.html">Jeu</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Partie droite : thème, audio et menu mobile -->
+      <div class="navbar-end gap-2">
+        <!-- Contrôle du thème -->
+        <label class="flex items-center gap-2">
+          <input type="checkbox" id="theme-toggle" class="toggle" aria-label="Changer de thème" />
+          <span class="hidden sm:inline text-sm">Thème</span>
+        </label>
+
+        <!-- Bouton audio -->
+        <button id="bouton-audio" class="btn btn-outline btn-sm">
+          Audio : désactivé
+        </button>
+
+        <!-- Menu hamburger pour les petits écrans -->
+        <div class="dropdown dropdown-end md:hidden">
+          <!-- Bouton qui ouvre le menu -->
+          <button tabindex="0" class="btn btn-ghost btn-square" aria-label="Ouvrir le menu">
+            <!-- Icône du menu hamburger -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <!-- Liens du menu mobile -->
+          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-10 mt-3 w-48 p-2 shadow-lg">
+            <li>
+              <a href="index.html" class="active" aria-current="page">
+                Accueil
+              </a>
+            </li>
+            <li><a href="jeu.html">Jeu</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION HERO : présente le jeu dès l'arrivée sur le site -->
+    <section class="hero min-h-[75vh] bg-neutral-950 text-white fond-accueil">
+      <!-- Centre le contenu de la section -->
+      <div class="hero-content text-center">
+        <!-- Limite la largeur du texte -->
+        <div class="max-w-2xl">
+          <!-- Symbole SVG représentant un effet d'écho -->
+          <svg class="symbole-echo mx-auto mb-4" viewBox="0 0 64 64" width="55" height="55">
+            <circle class="cercle-echo" cx="32" cy="32" r="9" fill="none" stroke="#c084fc" stroke-width="2" />
+            <circle class="cercle-echo" cx="32" cy="32" r="17" fill="none" stroke="#c084fc" stroke-width="2" />
+            <circle class="cercle-echo" cx="32" cy="32" r="25" fill="none" stroke="#c084fc" stroke-width="2" />
+          </svg>
+
+          <!-- Accroche qui présente l'ambiance du jeu -->
+          <p class="uppercase tracking-[0.4em] text-purple-300 mb-4">
+            Un village oublié
+          </p>
+
+          <!-- Titre principal animé avec GSAP -->
+          <h1 class="titre-accueil text-5xl md:text-7xl font-bold">
+            Black Hollow:
+            <span class="text-purple-300">Echoes</span>
+          </h1>
+
+          <!-- Courte description du jeu -->
+          <p class="py-6 text-lg text-gray-300">
+            Dans un village isolé, quelque chose murmure dans l'obscurité.
+            Explorez les lieux, découvrez la vérité et survivez aux échos du
+            passé.
+          </p>
+
+          <!-- Bouton qui dirige le visiteur vers la page du jeu -->
+          <a href="jeu.html" class="btn btn-primary"> Découvrir le jeu </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION LANCEMENT : présente les informations du jeu -->
+    <section class="py-16 px-6 bg-base-200 text-base-content">
+      <!-- Conteneur qui centre le contenu -->
+      <div class="max-w-5xl mx-auto text-center">
+        <!-- Titre de la section -->
+        <h2 class="text-3xl md:text-4xl font-bold mb-10">Découvrez le jeu</h2>
+
+        <!-- Grille qui présente les trois informations principales -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Carte de la date de publication -->
+          <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+              <h3 class="card-title justify-center">Publication</h3>
+              <p class="text-lg">4 décembre 2026</p>
+            </div>
+          </div>
+
+          <!-- Carte des plateformes disponibles -->
+          <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+              <h3 class="card-title justify-center">Plateforme</h3>
+              <p class="text-lg">Navigateur Web (Itch.io)</p>
+            </div>
+          </div>
+
+          <!-- Carte des genres du jeu -->
+          <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+              <h3 class="card-title justify-center">Genres</h3>
+              <p class="text-lg">Aventure, action et survie</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION VIDÉO : présente une bande-annonce du jeu -->
+    <section class="py-16 px-6 bg-base-100">
+      <!-- Conteneur qui limite la largeur de la vidéo -->
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Titre de la section -->
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">
+          Découvrez Black Hollow: Echoes
+        </h2>
+
+        <!-- Présentation de la vidéo -->
+        <p class="mb-8">
+          Plongez dans l'univers sombre du village et découvrez un aperçu du
+          jeu.
+        </p>
+
+        <!-- Lecteur vidéo adaptatif -->
+        <video class="w-full rounded-xl shadow-xl" controls preload="metadata">
+          <source src="./src/assets/videos/Video_BHE.mp4" type="video/mp4" />
+          Votre navigateur ne prend pas en charge la lecture vidéo.
+        </video>
+      </div>
+    </section>
+
+    <!-- SECTION ITCH.IO : dirige les visiteurs vers la page du jeu -->
+    <section class="py-16 px-6 text-center">
+      <!-- Conteneur qui limite la largeur du contenu -->
+      <div class="max-w-3xl mx-auto">
+        <!-- Titre de la section -->
+        <h2 class="text-3xl font-bold mb-6">Jouer à Black Hollow: Echoes</h2>
+
+        <!-- Présentation du jeu -->
+        <p class="mb-6">
+          Explorez un village isolé, découvrez ses secrets et échappez aux
+          créatures qui rôdent dans les environs.
+        </p>
+
+        <!-- Bouton qui ouvre la page itch.io du jeu -->
+        <a href="https://eliza-tomoiaga.itch.io/black-hollow-echoes" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary">
+          Jouer sur itch.io
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIED DE PAGE : affiche les informations sur le projet étudiant -->
+  <footer class="footer footer-center bg-base-300 text-base-content p-6">
+    <p>
+      Projet étudiant réalisé par Tomoiaga Eliza. Techniques d'intégration
+      multimédia, Collège Montmorency. Non affilié aux titulaires des droits.
+    </p>
+  </footer>
+</body>
+
 </html>
