@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
 
   // Chemin nécessaire pour GitHub Pages
-  base: '/tomoiaga_eliza_jeu_video_web/',
+  base: './',
 
   plugins: [
     tailwindcss(),
