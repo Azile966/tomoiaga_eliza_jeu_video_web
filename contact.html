@@ -1,58 +1,253 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-  <title>Black Hollow: Echoes</title>
-</head>
-<body>
-  <header>
-    <h1>Black Hollow: Echoes</h1>
-  </header>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Définit l'encodage des caractères -->
+    <meta charset="UTF-8" />
 
-  <main>
-    <!-- theme controller -->
+    <!-- Adapte la page aux écrans de différentes tailles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <input type="checkbox" value="synthwave" class="toggle theme-controller" /> 
+    <!-- Titre affiché dans l'onglet du navigateur -->
+    <title>Contact | Black Hollow: Echoes</title>
 
-      <!-- navbar with 3 items -->
+    <!-- Importe le CSS et le JavaScript du projet -->
+    <script type="module" src="/src/main.js"></script>
+  </head>
 
-    <div class="navbar bg-base-100 shadow-sm">
-  <div class="navbar-start">
-    <div class="dropdown">
-      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-        <svg aria-label="Menu" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+  <body class="bg-base-200 text-base-content">
+    <!-- EN-TÊTE : navigation commune aux trois pages -->
+    <header>
+      <!-- Barre de navigation DaisyUI -->
+      <div class="navbar bg-base-100 shadow-sm px-4">
+        <!-- Partie gauche : logo du jeu -->
+        <div class="navbar-start">
+          <a href="index.html" class="btn btn-ghost">
+            <img
+              src="./src/assets/images/logo.png"
+              alt="Black Hollow: Echoes"
+              class="h-40 w-auto"
+            />
+          </a>
+        </div>
+
+        <!-- Menu central pour les grands écrans -->
+        <div class="navbar-center hidden md:flex">
+          <ul class="menu menu-horizontal px-1">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="jeu.html">Jeu</a></li>
+            <li>
+              <a href="contact.html" class="active" aria-current="page"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Partie droite : thème, audio et menu mobile -->
+        <div class="navbar-end gap-2">
+          <!-- Contrôle du thème -->
+          <label class="flex items-center gap-2">
+            <input
+              type="checkbox"
+              id="theme-toggle"
+              class="toggle"
+              aria-label="Changer de thème"
+            />
+            <span class="hidden sm:inline text-sm">Thème</span>
+          </label>
+
+          <!-- Bouton pour activer ou désactiver la musique -->
+          <button id="bouton-audio" class="btn btn-outline btn-sm">
+            Audio : désactivé
+          </button>
+
+          <!-- Menu hamburger pour les petits écrans -->
+          <div class="dropdown dropdown-end md:hidden">
+            <!-- Bouton qui ouvre le menu -->
+            <button
+              tabindex="0"
+              class="btn btn-ghost btn-square"
+              aria-label="Ouvrir le menu"
+            >
+              <!-- Icône du menu hamburger -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+
+            <!-- Liens du menu mobile -->
+            <ul
+              tabindex="0"
+              class="menu dropdown-content bg-base-100 rounded-box z-10 mt-3 w-48 p-2 shadow-lg"
+            >
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="jeu.html">Jeu</a></li>
+              <li>
+                <a href="contact.html" class="active" aria-current="page"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <ul
-        tabindex="-1"
-        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Item 1</a></li>
-        <li><a>Item 2</a></li>
-        <li><a>Item 3</a></li>
-      </ul>
-    </div>
-    <a class="btn btn-ghost text-xl">daisyUI</a>
-  </div>
-  <div class="navbar-center hidden lg:flex">
-    <ul class="menu menu-horizontal px-1">
-      <li><a>Item 1</a></li>
-      <li><a>Item 2</a></li>
-      <li><a>Item 3</a></li>
-    </ul>
-  </div>
-  <div class="navbar-end">
-    <a class="btn">Audio</a>
-  </div>
-</div>
+    </header>
 
-  </main>
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <!-- INTRODUCTION DE LA PAGE -->
+      <section class="hero min-h-[35vh] bg-neutral-950 text-white">
+        <div class="hero-content text-center">
+          <div class="max-w-2xl">
+            <!-- Symbole SVG représentant un effet d'écho -->
+            <svg
+              class="symbole-echo mx-auto mb-4"
+              viewBox="0 0 64 64"
+              width="55"
+              height="55"
+            >
+              <circle
+                class="cercle-echo"
+                cx="32"
+                cy="32"
+                r="9"
+                fill="none"
+                stroke="#c084fc"
+                stroke-width="2"
+              />
+              <circle
+                class="cercle-echo"
+                cx="32"
+                cy="32"
+                r="17"
+                fill="none"
+                stroke="#c084fc"
+                stroke-width="2"
+              />
+              <circle
+                class="cercle-echo"
+                cx="32"
+                cy="32"
+                r="25"
+                fill="none"
+                stroke="#c084fc"
+                stroke-width="2"
+              />
+            </svg>
 
-  <footer>
-    <p>Projet étudiant réalisé par Tomoiaga Eliza.
-      Techniques d'intégration multimédia, Collège Montmorency.
-      Non affilié aux titulaires des droits.
-    </p>
-  </footer>
-</body>
+            <p class="uppercase tracking-[0.3em] text-purple-300 mb-4">
+              Une question ?
+            </p>
+
+            <h1 class="text-5xl font-bold mb-6">Contact</h1>
+
+            <p class="text-lg text-gray-300">
+              Vous avez une question ou un commentaire concernant Black Hollow:
+              Echoes ? Vous pouvez nous écrire en utilisant le formulaire
+              ci-dessous.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION : FORMULAIRE DE CONTACT -->
+      <section class="py-16 px-6">
+        <div class="max-w-2xl mx-auto">
+          <!-- Carte contenant le formulaire -->
+          <div class="card bg-base-100 shadow-xl">
+            <div class="card-body">
+              <h2 class="card-title text-2xl mb-4">Envoyer un message</h2>
+
+              <!-- Formulaire de contact connecté à EmailJS -->
+              <form id="formulaire-contact">
+                <!-- Champ du nom -->
+                <fieldset class="fieldset mb-4">
+                  <label for="nom" class="label"> Votre nom </label>
+
+                  <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    placeholder="Entrez votre nom"
+                    class="input input-bordered w-full"
+                    required
+                  />
+                </fieldset>
+
+                <!-- Champ de l'adresse courriel -->
+                <fieldset class="fieldset mb-4">
+                  <label for="courriel" class="label">
+                    Votre adresse courriel
+                  </label>
+
+                  <input
+                    type="email"
+                    id="courriel"
+                    name="courriel"
+                    placeholder="exemple@courriel.com"
+                    class="input input-bordered w-full"
+                    required
+                  />
+                </fieldset>
+
+                <!-- Champ du sujet -->
+                <fieldset class="fieldset mb-4">
+                  <label for="sujet" class="label"> Sujet du message </label>
+
+                  <input
+                    type="text"
+                    id="sujet"
+                    name="sujet"
+                    placeholder="Sujet de votre message"
+                    class="input input-bordered w-full"
+                    required
+                  />
+                </fieldset>
+
+                <!-- Champ du message -->
+                <fieldset class="fieldset mb-6">
+                  <label for="message" class="label"> Votre message </label>
+
+                  <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Écrivez votre message ici..."
+                    class="textarea textarea-bordered w-full h-32"
+                    required
+                  ></textarea>
+                </fieldset>
+
+                <!-- Bouton d'envoi -->
+                <button type="submit" class="btn btn-primary w-full">
+                  Envoyer le message
+                </button>
+
+                <!-- Affiche le résultat de l'envoi -->
+                <p id="statut-envoi" class="mt-4 text-center"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="footer footer-center bg-base-300 text-base-content p-6">
+      <p>
+        Projet étudiant réalisé par Tomoiaga Eliza. Techniques d'intégration
+        multimédia, Collège Montmorency. Non affilié aux titulaires des droits.
+      </p>
+    </footer>
+  </body>
 </html>

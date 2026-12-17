@@ -1,58 +1,374 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-  <title>Black Hollow: Echoes</title>
-</head>
-<body>
-  <header>
-    <h1>Black Hollow: Echoes</h1>
-  </header>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Définit l'encodage des caractères -->
+    <meta charset="UTF-8" />
 
-  <main>
-    <!-- theme controller -->
+    <!-- Adapte la page aux écrans d'ordinateur et de téléphone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <input type="checkbox" value="synthwave" class="toggle theme-controller" /> 
+    <!-- Titre affiché dans l'onglet du navigateur -->
+    <title>Le jeu | Black Hollow: Echoes</title>
 
-      <!-- navbar with 3 items -->
+    <!-- Importe le CSS et le JavaScript du projet -->
+    <script type="module" src="/src/main.js"></script>
+  </head>
 
-    <div class="navbar bg-base-100 shadow-sm">
-  <div class="navbar-start">
-    <div class="dropdown">
-      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-        <svg aria-label="Menu" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+  <body class="bg-base-200 text-base-content">
+    <!-- EN-TÊTE : navigation commune aux trois pages -->
+    <header>
+      <div class="navbar bg-base-100 shadow-sm px-4">
+        <!-- Partie gauche : logo du jeu -->
+        <div class="navbar-start">
+          <a href="index.html" class="btn btn-ghost">
+            <img
+              src="./src/assets/images/logo.png"
+              alt="Black Hollow: Echoes"
+              class="h-40 w-auto"
+            />
+          </a>
+        </div>
+
+        <div class="navbar-center hidden md:flex">
+          <ul class="menu menu-horizontal px-1">
+            <li><a href="index.html">Accueil</a></li>
+            <li>
+              <a href="jeu.html" class="active" aria-current="page">Jeu</a>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-end gap-2">
+          <!-- Contrôle du thème -->
+          <label class="flex items-center gap-2">
+            <input
+              type="checkbox"
+              id="theme-toggle"
+              class="toggle"
+              aria-label="Changer de thème"
+            />
+            <span class="hidden sm:inline text-sm">Thème</span>
+          </label>
+
+          <!-- Contrôle de la musique -->
+          <button id="bouton-audio" class="btn btn-outline btn-sm">
+            Audio : désactivé
+          </button>
+
+          <!-- Menu mobile -->
+          <div class="dropdown dropdown-end md:hidden">
+            <button
+              tabindex="0"
+              class="btn btn-ghost btn-square"
+              aria-label="Ouvrir le menu"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+
+            <ul
+              tabindex="0"
+              class="menu dropdown-content bg-base-100 rounded-box z-10 mt-3 w-48 p-2 shadow-lg"
+            >
+              <li><a href="index.html">Accueil</a></li>
+              <li>
+                <a href="jeu.html" class="active" aria-current="page">Jeu</a>
+              </li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <ul
-        tabindex="-1"
-        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Item 1</a></li>
-        <li><a>Item 2</a></li>
-        <li><a>Item 3</a></li>
-      </ul>
-    </div>
-    <a class="btn btn-ghost text-xl">daisyUI</a>
-  </div>
-  <div class="navbar-center hidden lg:flex">
-    <ul class="menu menu-horizontal px-1">
-      <li><a>Item 1</a></li>
-      <li><a>Item 2</a></li>
-      <li><a>Item 3</a></li>
-    </ul>
-  </div>
-  <div class="navbar-end">
-    <a class="btn">Audio</a>
-  </div>
-</div>
+    </header>
 
-  </main>
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <!-- PRÉSENTATION DU JEU -->
+      <section class="hero min-h-[45vh] bg-neutral-950 text-white">
+        <div class="hero-content text-center">
+          <div class="max-w-3xl">
+            <!-- Symbole SVG représentant un effet d'écho -->
+            <svg
+              class="symbole-echo mx-auto mb-4"
+              viewBox="0 0 64 64"
+              width="55"
+              height="55"
+            >
+              <circle
+                class="cercle-echo"
+                cx="32"
+                cy="32"
+                r="9"
+                fill="none"
+                stroke="#c084fc"
+                stroke-width="2"
+              />
+              <circle
+                class="cercle-echo"
+                cx="32"
+                cy="32"
+                r="17"
+                fill="none"
+                stroke="#c084fc"
+                stroke-width="2"
+              />
+              <circle
+                class="cercle-echo"
+                cx="32"
+                cy="32"
+                r="25"
+                fill="none"
+                stroke="#c084fc"
+                stroke-width="2"
+              />
+            </svg>
 
-  <footer>
-    <p>Projet étudiant réalisé par Tomoiaga Eliza.
-      Techniques d'intégration multimédia, Collège Montmorency.
-      Non affilié aux titulaires des droits.
-    </p>
-  </footer>
-</body>
+            <p class="uppercase tracking-[0.3em] text-purple-300 mb-4">
+              Découvrez l'univers
+            </p>
+
+            <h1 class="text-5xl font-bold mb-6">Le jeu</h1>
+
+            <p class="text-lg text-gray-300">
+              Plongez dans un village isolé où une présence mystérieuse semble
+              contrôler les habitants. Explorez les environs, découvrez les
+              secrets du lieu et tentez de survivre.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTOIRE DU JEU -->
+      <section class="py-16 px-6">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-3xl font-bold mb-6 text-center">
+            Une histoire enfouie dans l'ombre
+          </h2>
+
+          <p class="text-lg leading-relaxed text-center">
+            Dans Black Hollow: Echoes, vous explorez un village mystérieux
+            marqué par des événements inquiétants. Alors que vous avancez dans
+            les lieux, vous découvrez progressivement les traces d'un passé
+            troublant. Mais vous n'êtes pas seul : des créatures rôdent dans les
+            environs et représentent une menace constante.
+          </p>
+        </div>
+      </section>
+
+      <!-- PARCOURS DU JOUEUR À TRAVERS LES NIVEAUX -->
+      <section class="py-16 px-6 bg-base-100">
+        <div class="max-w-5xl mx-auto">
+          <h2 class="text-3xl font-bold mb-4 text-center">Votre parcours</h2>
+
+          <p class="text-center mb-10">
+            Progressez à travers trois niveaux et découvrez les mystères de
+            Black Hollow.
+          </p>
+
+          <!-- Galerie PhotoSwipe des trois niveaux -->
+          <div
+            id="galerie-niveaux"
+            class="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            <!-- NIVEAU 1 -->
+            <div class="card bg-base-200 shadow-xl">
+              <figure>
+                <a
+                  href="./src/assets/images/Niveau_1.webp"
+                  data-pswp-width="1657"
+                  data-pswp-height="752"
+                  target="_blank"
+                >
+                  <img
+                    src="./src/assets/images/Niveau_1.webp"
+                    alt="Le village du premier niveau"
+                    class="w-full h-48 object-cover"
+                    loading="lazy"
+                  />
+                </a>
+              </figure>
+
+              <div class="card-body">
+                <p class="text-purple-400 font-bold">NIVEAU 1</p>
+
+                <h3 class="card-title">Le village oublié</h3>
+
+                <p>
+                  Explorez le village et trouvez la clé qui vous permettra de
+                  poursuivre votre aventure. Faites attention aux ennemis
+                  présents dans les environs.
+                </p>
+
+                <h4 class="font-bold mt-3">Objectifs :</h4>
+
+                <ul class="list-disc list-inside">
+                  <li>Explorer le village.</li>
+                  <li>Récupérer la clé.</li>
+                  <li>Éviter les ennemis.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- NIVEAU 2 -->
+            <div class="card bg-base-200 shadow-xl">
+              <figure>
+                <a
+                  href="./src/assets/images/Niveau_2.webp"
+                  data-pswp-width="1656"
+                  data-pswp-height="741"
+                  target="_blank"
+                >
+                  <img
+                    src="./src/assets/images/Niveau_2.webp"
+                    alt="Les environnements du deuxième niveau"
+                    class="w-full h-48 object-cover"
+                    loading="lazy"
+                  />
+                </a>
+              </figure>
+
+              <div class="card-body">
+                <p class="text-purple-400 font-bold">NIVEAU 2</p>
+
+                <h3 class="card-title">Les symboles perdus</h3>
+
+                <p>
+                  Explorez les lieux à la recherche des livres et des symboles
+                  nécessaires à votre progression. Méfiez-vous des créatures qui
+                  apparaissent en vagues.
+                </p>
+
+                <h4 class="font-bold mt-3">Objectifs :</h4>
+
+                <ul class="list-disc list-inside">
+                  <li>Explorer les environs.</li>
+                  <li>Récupérer les livres et les symboles.</li>
+                  <li>Survivre aux créatures.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- NIVEAU 3 -->
+            <div class="card bg-base-200 shadow-xl">
+              <figure>
+                <a
+                  href="./src/assets/images/Niveau_3.webp"
+                  data-pswp-width="1537"
+                  data-pswp-height="760"
+                  target="_blank"
+                >
+                  <img
+                    src="./src/assets/images/Niveau_3.webp"
+                    alt="Les environnements du troisième niveau"
+                    class="w-full h-48 object-cover"
+                    loading="lazy"
+                  />
+                </a>
+              </figure>
+
+              <div class="card-body">
+                <p class="text-purple-400 font-bold">NIVEAU 3</p>
+
+                <h3 class="card-title">Le rituel</h3>
+
+                <p>
+                  Découvrez le lieu du rituel et retrouvez le docteur Mara
+                  Vellin. Votre arrivée déclenchera une confrontation avec La
+                  Voix.
+                </p>
+
+                <h4 class="font-bold mt-3">Objectifs :</h4>
+
+                <ul class="list-disc list-inside">
+                  <li>Explorer le lieu du rituel.</li>
+                  <li>Secourir le docteur Mara Vellin.</li>
+                  <li>Échapper à La Voix.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-center text-sm opacity-70 mt-6">
+            Cliquez sur une image pour l'agrandir.
+          </p>
+        </div>
+      </section>
+
+      <!-- COMMANDES -->
+      <section class="py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold mb-8 text-center">Les commandes</h2>
+
+          <div class="overflow-x-auto">
+            <table class="table table-zebra bg-base-100">
+              <thead>
+                <tr>
+                  <th>Commande</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>
+                    <kbd class="kbd">W</kbd>, <kbd class="kbd">A</kbd>,
+                    <kbd class="kbd">S</kbd>, <kbd class="kbd">D</kbd>
+                  </td>
+                  <td>Se déplacer</td>
+                </tr>
+
+                <tr>
+                  <td>Souris</td>
+                  <td>Regarder autour de soi</td>
+                </tr>
+
+                <tr>
+                  <td><kbd class="kbd">Espace</kbd></td>
+                  <td>Sauter</td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <kbd class="kbd">Maj</kbd> (<kbd class="kbd">Shift</kbd>)
+                  </td>
+                  <td>Courir</td>
+                </tr>
+
+                <tr>
+                  <td><kbd class="kbd">F</kbd></td>
+                  <td>Interagir</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RETOUR À L'ACCUEIL -->
+      <section class="text-center py-12">
+        <a href="index.html" class="btn btn-primary"> Retour à l'accueil </a>
+      </section>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="footer footer-center bg-base-300 text-base-content p-6">
+      <p>
+        Projet étudiant réalisé par Tomoiaga Eliza. Techniques d'intégration
+        multimédia, Collège Montmorency. Non affilié aux titulaires des droits.
+      </p>
+    </footer>
+  </body>
 </html>

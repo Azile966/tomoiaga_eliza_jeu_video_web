@@ -1,11 +1,19 @@
+
 import { defineConfig } from 'vite'
-import talwindcss from 'tailwindcss/vite'
+import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  plugins: [
+    tailwindcss(),
+  ],
+
   devtools: {
-    base: './',
-     build: {
+    base: '/tomoiaga_eliza_jeu_video_web/',
+    apply: 'build',
+  },
+
+  build: {
     rolldownOptions: {
       input: {
         index: 'index.html',
@@ -13,7 +21,5 @@ export default defineConfig({
         contact: 'contact.html',
       },
     },
-  },
-    apply: 'build',
-  },
+  }
 })
