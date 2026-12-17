@@ -2,16 +2,12 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
 export default defineConfig({
+  base: '/tomoiaga_eliza_jeu_video_web/',
+
   plugins: [
     tailwindcss(),
   ],
-
-  devtools: {
-    base: '/tomoiaga_eliza_jeu_video_web/',
-    apply: 'build',
-  },
 
   build: {
     rolldownOptions: {
